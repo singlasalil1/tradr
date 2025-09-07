@@ -1,0 +1,64 @@
+# HFT Bot Configuration
+
+# Market data source configuration
+market_data:
+  type: "csv"  # Options: csv, websocket, zerodha, fyers
+  csv_file: "data/ticks.csv"  # Only used if type is csv
+  
+  # WebSocket configuration (if using websocket)
+  websocket:
+    url: "wss://api.example.com/ws"
+    api_key: "your_api_key_here"
+    
+  # Rate limiting
+  rate_limit_ms: 100  # Minimum time between requests in milliseconds
+
+# Strategy configuration
+strategy:
+  name: "ema_crossover"
+  fast_period: 9     # Fast EMA period
+  slow_period: 21    # Slow EMA period
+  symbols: ["RELIANCE", "TCS", "HDFCBANK"]
+  
+  # Risk management
+  risk:
+    max_position_size: 1000  # Maximum position size in units
+    max_loss_per_trade: 0.02  # 2% of account balance
+    max_daily_loss: 0.05     # 5% of account balance
+    
+# Order execution
+order_execution:
+  type: "paper"  # Options: paper, live
+  
+  # Live trading configuration (if type is live)
+  live:
+    broker: "zerodha"  # Options: zerodha, fyers, sharekhan
+    api_key: "your_api_key_here"
+    api_secret: "your_api_secret_here"
+    
+  # Paper trading configuration
+  paper:
+    initial_balance: 1000000  # Initial balance in INR
+    commission: 0.0005        # Commission per trade (0.05%)
+    slippage: 0.0001          # Slippage as a fraction of price
+
+# Logging configuration
+logging:
+  level: "info"  # Options: trace, debug, info, warn, error, critical
+  file: "logs/hftbot.log"
+  max_size_mb: 100  # Maximum log file size in MB
+  max_files: 5      # Maximum number of log files to keep
+
+# Backtesting configuration (if running in backtest mode)
+backtest:
+  start_date: "2024-01-01"
+  end_date: "2024-12-31"
+  initial_balance: 1000000  # Initial balance in INR
+  
+# Performance metrics to track
+metrics:
+  - "sharpe_ratio"
+  - "max_drawdown"
+  - "win_rate"
+  - "profit_factor"
+  - "total_return"

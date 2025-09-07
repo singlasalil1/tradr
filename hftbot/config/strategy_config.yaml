@@ -1,0 +1,62 @@
+# Strategy Configuration
+strategy:
+  name: "advanced_multi_instrument_strategy"
+  
+  # Global settings
+  settings:
+    max_open_positions: 5
+    risk_per_trade: 0.02
+    default_quantity: 1
+    position_sizing: "fixed"  # fixed, atr_based, volatility_based
+    max_position_size: 0.1    # 10% of portfolio
+
+  # Define indicators with various types and parameters
+  indicators:
+    # Moving Averages
+    ema_fast: { type: ema, period: 9, price: close }
+    ema_medium: { type: ema, period: 21, price: close }
+    ema_slow: { type: ema, period: 50, price: close }
+    sma_200: { type: sma, period: 200, price: close }
+    
+    # Oscillators
+    rsi: { type: rsi, period: 14, price: close }
+    stoch: { type: stoch, k_period: 14, d_period: 3, smooth_k: 3 }
+    macd: { type: macd, fast_period: 12, slow_period: 26, signal_period: 9, price: close }
+    
+    # Volatility
+    atr: { type: atr, period: 14 }
+    bollinger: { type: bollinger_bands, period: 20, std_dev: 2.0, price: close }
+    
+    # Volume
+    volume_ma: { type: sma, period: 20, price: volume }
+    obv: { type: obv }
+
+  # Define trading rules with complex conditions
+  rules:
+    entry:
+      - all:  # ALL conditions must be true (AND logic)
+        - any:  # ANY of these conditions must be true (OR logic)
+          - and:
+            - condition: { indicator: ema_fast, op: '>', value: ema_medium }
+            - condition: { indicator: ema_medium, op: '>', value: ema_slow }
+          - and:
+            - condition: { indicator: rsi, op: '<', value: 30 }
+            - condition: { indicator: close, op: '>', value: sma_200 }
+        - condition: { indicator: volume, op: '>', value: volume_ma }
+        - condition: { indicator: atr, op: '>', value: 0 }
+    
+    exit:
+      - any:  # Exit if ANY condition is met
+        - condition: { indicator: ema_fast, op: '<', value: ema_medium }
+        - condition: { indicator: rsi, op: '>', value: 70 }
+        - condition: { indicator: stop_loss, op: '>=', value: close }  # Dynamic stop loss
+
+  # Instruments to trade
+  instruments:
+    - symbol: "RELIANCE"
+      exchange: "NSE"
+      quantity: 10
+      
+    - symbol: "TATASTEEL"
+      exchange: "NSE"
+      quantity: 20
