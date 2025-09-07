@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = -DBOOST_ASIO_NO_DEPRECATED -DFMT_SHARED -DSPDLOG_COMPILED_LIB -DSPDLOG_FMT_EXTERNAL -DSPDLOG_SHARED_LIB
 
-CXX_INCLUDES = -I/Users/salilsingla/Desktop/personal/algo-bot/hftbot/include -I/Users/salilsingla/Desktop/personal/algo-bot/hftbot/src -I/opt/homebrew/include/websocketpp -isystem /opt/homebrew/Cellar/boost/1.89.0/include -isystem /opt/homebrew/include
+CXX_INCLUDES = -I/Users/salilsingla/Desktop/personal/algo-bot/hftbot/include -I/Users/salilsingla/Desktop/personal/algo-bot/hftbot/src -isystem /opt/homebrew/Cellar/boost/1.89.0/include -isystem /opt/homebrew/include
 
 CXX_FLAGSarm64 = -std=c++20 -arch arm64
 

@@ -159,33 +159,77 @@ std::shared_ptr<StrategyConfig> StrategyConfig::loadFromFile(const std::string& 
     auto config = std::make_shared<StrategyConfig>();
     YAML::Node yaml = YAML::LoadFile(filepath);
     
-    // Load basic info
-    config->name = yaml["strategy"]["name"].as<std::string>("unnamed_strategy");
-    
-    // Load settings
-    if (yaml["strategy"]["settings"]) {
-        config->settings = StrategySettings::fromYaml(yaml["strategy"]["settings"]);
-    }
-    
-    // Load indicators
-    if (yaml["strategy"]["indicators"]) {
-        loadIndicators(yaml["strategy"]["indicators"], config->indicators);
-    }
-    
-    // Load rules
-    if (yaml["strategy"]["rules"]) {
-        if (yaml["strategy"]["rules"]["entry"]) {
-            config->entry_rule = loadRule(yaml["strategy"]["rules"]["entry"], "entry");
+    // Load basic info (support both nested and flat structure)
+    if (yaml["strategy"]) {
+        // Nested structure (legacy)
+        config->name = yaml["strategy"]["name"].as<std::string>("unnamed_strategy");
+        
+        // Load settings
+        if (yaml["strategy"]["settings"]) {
+            config->settings = StrategySettings::fromYaml(yaml["strategy"]["settings"]);
         }
-        if (yaml["strategy"]["rules"]["exit"]) {
-            config->exit_rule = loadRule(yaml["strategy"]["rules"]["exit"], "exit");
+        
+        // Load broker configuration (if present)
+        if (yaml["strategy"]["broker"]) {
+            config->broker = BrokerConfig::fromYaml(yaml["strategy"]["broker"]);
         }
-    }
-    
-    // Load instruments
-    if (yaml["strategy"]["instruments"]) {
-        for (const auto& inst_node : yaml["strategy"]["instruments"]) {
-            config->instruments.push_back(InstrumentConfig::fromYaml(inst_node));
+        
+        // Load indicators, rules, instruments with "strategy" prefix...
+        if (yaml["strategy"]["indicators"]) {
+            loadIndicators(yaml["strategy"]["indicators"], config->indicators);
+        }
+        
+        if (yaml["strategy"]["rules"]) {
+            if (yaml["strategy"]["rules"]["entry"]) {
+                config->entry_rule = loadRule(yaml["strategy"]["rules"]["entry"], "entry");
+            }
+            if (yaml["strategy"]["rules"]["exit"]) {
+                config->exit_rule = loadRule(yaml["strategy"]["rules"]["exit"], "exit");
+            }
+        }
+        
+        if (yaml["strategy"]["instruments"]) {
+            for (const auto& inst_node : yaml["strategy"]["instruments"]) {
+                config->instruments.push_back(InstrumentConfig::fromYaml(inst_node));
+            }
+        }
+    } else {
+        // Flat structure (new format)
+        config->name = yaml["name"].as<std::string>("unnamed_strategy");
+        
+        // Load settings
+        if (yaml["settings"]) {
+            config->settings = StrategySettings::fromYaml(yaml["settings"]);
+        }
+        
+        // Load broker configuration
+        if (yaml["broker"]) {
+            config->broker = BrokerConfig::fromYaml(yaml["broker"]);
+        } else {
+            // Set default to paper trading if no broker config
+            config->broker.broker_type = "paper";
+            config->broker.trading_mode = TradingMode::PAPER;
+            config->broker.initial_capital = 100000.0;
+        }
+        
+        // Load indicators
+        if (yaml["indicators"]) {
+            loadIndicators(yaml["indicators"], config->indicators);
+        }
+        
+        // Load rules
+        if (yaml["entry_rule"]) {
+            config->entry_rule = loadRule(yaml["entry_rule"], "entry");
+        }
+        if (yaml["exit_rule"]) {
+            config->exit_rule = loadRule(yaml["exit_rule"], "exit");
+        }
+        
+        // Load instruments
+        if (yaml["instruments"]) {
+            for (const auto& inst_node : yaml["instruments"]) {
+                config->instruments.push_back(InstrumentConfig::fromYaml(inst_node));
+            }
         }
     }
     

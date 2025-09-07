@@ -4,6 +4,7 @@
 #include <vector>
 #include <memory>
 #include <map>
+#include <functional>
 
 namespace hftbot {
 
@@ -11,6 +12,7 @@ namespace hftbot {
 struct HistoricalData;
 struct OrderRequest;
 struct OrderResponse;
+struct BrokerConfig;
 
 /**
  * @brief Interface for broker operations
@@ -64,7 +66,14 @@ public:
 class BrokerFactory {
 public:
     /**
-     * @brief Create a broker instance of the specified type
+     * @brief Create a broker instance from configuration
+     * @param config Broker configuration
+     * @return Shared pointer to IBroker instance
+     */
+    static std::shared_ptr<IBroker> create_broker(const BrokerConfig& config);
+    
+    /**
+     * @brief Create a broker instance of the specified type (legacy method)
      * @param broker_type Type of broker (e.g., "kite")
      * @param api_key API key for authentication
      * @param access_token Access token for authentication
@@ -78,16 +87,19 @@ public:
     /**
      * @brief Register a broker type with its creation function
      * @param broker_type Type name of the broker
-     * @param creator Function that creates a broker instance
+     * @param creator Function that creates a broker instance from config
      * @return true if registration was successful
      */
     static bool register_broker(
         const std::string& broker_type,
-        std::function<std::shared_ptr<IBroker>(const std::string&, const std::string&)> creator);
+        std::function<std::shared_ptr<IBroker>(const BrokerConfig&)> creator);
 
 private:
     // Map of broker types to their creation functions
-    static std::map<std::string, std::function<std::shared_ptr<IBroker>(const std::string&, const std::string&)>> creators_;
+    static std::map<std::string, std::function<std::shared_ptr<IBroker>(const BrokerConfig&)>> creators_;
+    
+    // Legacy creators for backward compatibility
+    static std::map<std::string, std::function<std::shared_ptr<IBroker>(const std::string&, const std::string&)>> legacy_creators_;
 };
 
 } // namespace hftbot

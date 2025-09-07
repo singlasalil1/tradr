@@ -72,10 +72,38 @@ include CMakeFiles/hftbot.dir/flags.make
 CMakeFiles/hftbot.dir/codegen:
 .PHONY : CMakeFiles/hftbot.dir/codegen
 
+CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.o: CMakeFiles/hftbot.dir/flags.make
+CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.o: /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/broker/broker_config.cpp
+CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.o: CMakeFiles/hftbot.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.o -MF CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.o.d -o CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.o -c /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/broker/broker_config.cpp
+
+CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/broker/broker_config.cpp > CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.i
+
+CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/broker/broker_config.cpp -o CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.s
+
+CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.o: CMakeFiles/hftbot.dir/flags.make
+CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.o: /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/broker/broker_interface.cpp
+CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.o: CMakeFiles/hftbot.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.o -MF CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.o.d -o CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.o -c /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/broker/broker_interface.cpp
+
+CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/broker/broker_interface.cpp > CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.i
+
+CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/broker/broker_interface.cpp -o CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.s
+
 CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.o: CMakeFiles/hftbot.dir/flags.make
 CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.o: /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/indicators/indicators.cpp
 CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.o: CMakeFiles/hftbot.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.o -MF CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.o.d -o CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.o -c /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/indicators/indicators.cpp
 
 CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.i: cmake_force
@@ -86,35 +114,40 @@ CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/indicators/indicators.cpp -o CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.s
 
-CMakeFiles/hftbot.dir/src/main.cpp.o: CMakeFiles/hftbot.dir/flags.make
-CMakeFiles/hftbot.dir/src/main.cpp.o: /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/main.cpp
-CMakeFiles/hftbot.dir/src/main.cpp.o: CMakeFiles/hftbot.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/hftbot.dir/src/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/hftbot.dir/src/main.cpp.o -MF CMakeFiles/hftbot.dir/src/main.cpp.o.d -o CMakeFiles/hftbot.dir/src/main.cpp.o -c /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/main.cpp
+CMakeFiles/hftbot.dir/src/main_broker_test.cpp.o: CMakeFiles/hftbot.dir/flags.make
+CMakeFiles/hftbot.dir/src/main_broker_test.cpp.o: /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/main_broker_test.cpp
+CMakeFiles/hftbot.dir/src/main_broker_test.cpp.o: CMakeFiles/hftbot.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/hftbot.dir/src/main_broker_test.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/hftbot.dir/src/main_broker_test.cpp.o -MF CMakeFiles/hftbot.dir/src/main_broker_test.cpp.o.d -o CMakeFiles/hftbot.dir/src/main_broker_test.cpp.o -c /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/main_broker_test.cpp
 
-CMakeFiles/hftbot.dir/src/main.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/hftbot.dir/src/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/main.cpp > CMakeFiles/hftbot.dir/src/main.cpp.i
+CMakeFiles/hftbot.dir/src/main_broker_test.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/hftbot.dir/src/main_broker_test.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/main_broker_test.cpp > CMakeFiles/hftbot.dir/src/main_broker_test.cpp.i
 
-CMakeFiles/hftbot.dir/src/main.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/hftbot.dir/src/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/main.cpp -o CMakeFiles/hftbot.dir/src/main.cpp.s
+CMakeFiles/hftbot.dir/src/main_broker_test.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/hftbot.dir/src/main_broker_test.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/salilsingla/Desktop/personal/algo-bot/hftbot/src/main_broker_test.cpp -o CMakeFiles/hftbot.dir/src/main_broker_test.cpp.s
 
 # Object files for target hftbot
 hftbot_OBJECTS = \
+"CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.o" \
+"CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.o" \
 "CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.o" \
-"CMakeFiles/hftbot.dir/src/main.cpp.o"
+"CMakeFiles/hftbot.dir/src/main_broker_test.cpp.o"
 
 # External object files for target hftbot
 hftbot_EXTERNAL_OBJECTS =
 
+hftbot: CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.o
+hftbot: CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.o
 hftbot: CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.o
-hftbot: CMakeFiles/hftbot.dir/src/main.cpp.o
+hftbot: CMakeFiles/hftbot.dir/src/main_broker_test.cpp.o
 hftbot: CMakeFiles/hftbot.dir/build.make
 hftbot: /opt/homebrew/lib/libspdlog.1.15.3.dylib
+hftbot: /opt/homebrew/lib/libyaml-cpp.0.8.0.dylib
 hftbot: /opt/homebrew/lib/libfmt.11.2.0.dylib
 hftbot: CMakeFiles/hftbot.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX executable hftbot"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable hftbot"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/hftbot.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

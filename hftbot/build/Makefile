@@ -174,6 +174,54 @@ hftbot/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/hftbot.dir/build.make CMakeFiles/hftbot.dir/build
 .PHONY : hftbot/fast
 
+src/broker/broker_config.o: src/broker/broker_config.cpp.o
+.PHONY : src/broker/broker_config.o
+
+# target to build an object file
+src/broker/broker_config.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hftbot.dir/build.make CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.o
+.PHONY : src/broker/broker_config.cpp.o
+
+src/broker/broker_config.i: src/broker/broker_config.cpp.i
+.PHONY : src/broker/broker_config.i
+
+# target to preprocess a source file
+src/broker/broker_config.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hftbot.dir/build.make CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.i
+.PHONY : src/broker/broker_config.cpp.i
+
+src/broker/broker_config.s: src/broker/broker_config.cpp.s
+.PHONY : src/broker/broker_config.s
+
+# target to generate assembly for a file
+src/broker/broker_config.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hftbot.dir/build.make CMakeFiles/hftbot.dir/src/broker/broker_config.cpp.s
+.PHONY : src/broker/broker_config.cpp.s
+
+src/broker/broker_interface.o: src/broker/broker_interface.cpp.o
+.PHONY : src/broker/broker_interface.o
+
+# target to build an object file
+src/broker/broker_interface.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hftbot.dir/build.make CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.o
+.PHONY : src/broker/broker_interface.cpp.o
+
+src/broker/broker_interface.i: src/broker/broker_interface.cpp.i
+.PHONY : src/broker/broker_interface.i
+
+# target to preprocess a source file
+src/broker/broker_interface.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hftbot.dir/build.make CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.i
+.PHONY : src/broker/broker_interface.cpp.i
+
+src/broker/broker_interface.s: src/broker/broker_interface.cpp.s
+.PHONY : src/broker/broker_interface.s
+
+# target to generate assembly for a file
+src/broker/broker_interface.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hftbot.dir/build.make CMakeFiles/hftbot.dir/src/broker/broker_interface.cpp.s
+.PHONY : src/broker/broker_interface.cpp.s
+
 src/indicators/indicators.o: src/indicators/indicators.cpp.o
 .PHONY : src/indicators/indicators.o
 
@@ -198,29 +246,29 @@ src/indicators/indicators.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/hftbot.dir/build.make CMakeFiles/hftbot.dir/src/indicators/indicators.cpp.s
 .PHONY : src/indicators/indicators.cpp.s
 
-src/main.o: src/main.cpp.o
-.PHONY : src/main.o
+src/main_broker_test.o: src/main_broker_test.cpp.o
+.PHONY : src/main_broker_test.o
 
 # target to build an object file
-src/main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hftbot.dir/build.make CMakeFiles/hftbot.dir/src/main.cpp.o
-.PHONY : src/main.cpp.o
+src/main_broker_test.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hftbot.dir/build.make CMakeFiles/hftbot.dir/src/main_broker_test.cpp.o
+.PHONY : src/main_broker_test.cpp.o
 
-src/main.i: src/main.cpp.i
-.PHONY : src/main.i
+src/main_broker_test.i: src/main_broker_test.cpp.i
+.PHONY : src/main_broker_test.i
 
 # target to preprocess a source file
-src/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hftbot.dir/build.make CMakeFiles/hftbot.dir/src/main.cpp.i
-.PHONY : src/main.cpp.i
+src/main_broker_test.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hftbot.dir/build.make CMakeFiles/hftbot.dir/src/main_broker_test.cpp.i
+.PHONY : src/main_broker_test.cpp.i
 
-src/main.s: src/main.cpp.s
-.PHONY : src/main.s
+src/main_broker_test.s: src/main_broker_test.cpp.s
+.PHONY : src/main_broker_test.s
 
 # target to generate assembly for a file
-src/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hftbot.dir/build.make CMakeFiles/hftbot.dir/src/main.cpp.s
-.PHONY : src/main.cpp.s
+src/main_broker_test.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hftbot.dir/build.make CMakeFiles/hftbot.dir/src/main_broker_test.cpp.s
+.PHONY : src/main_broker_test.cpp.s
 
 # Help Target
 help:
@@ -235,12 +283,18 @@ help:
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
 	@echo "... hftbot"
+	@echo "... src/broker/broker_config.o"
+	@echo "... src/broker/broker_config.i"
+	@echo "... src/broker/broker_config.s"
+	@echo "... src/broker/broker_interface.o"
+	@echo "... src/broker/broker_interface.i"
+	@echo "... src/broker/broker_interface.s"
 	@echo "... src/indicators/indicators.o"
 	@echo "... src/indicators/indicators.i"
 	@echo "... src/indicators/indicators.s"
-	@echo "... src/main.o"
-	@echo "... src/main.i"
-	@echo "... src/main.s"
+	@echo "... src/main_broker_test.o"
+	@echo "... src/main_broker_test.i"
+	@echo "... src/main_broker_test.s"
 .PHONY : help
 
 

@@ -5,6 +5,7 @@
 #include <map>
 #include <memory>
 #include <yaml-cpp/yaml.h>
+#include "broker/broker_config.hpp"
 
 namespace hftbot {
 
@@ -109,6 +110,7 @@ class StrategyConfig {
 public:
     std::string name;
     StrategySettings settings;
+    BrokerConfig broker;  // Added broker configuration
     std::map<std::string, IndicatorConfig> indicators;
     TradingRule entry_rule;
     TradingRule exit_rule;

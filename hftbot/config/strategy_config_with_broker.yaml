@@ -1,0 +1,108 @@
+# Example HFT Bot Configuration with Broker Integration
+
+# Strategy Configuration
+name: "EMA Crossover Strategy"
+
+# Broker Configuration
+broker:
+  # Broker type: "kite", "paper", "backtest"
+  type: "paper"
+  
+  # Trading mode: "paper", "backtest", "live"
+  trading_mode: "paper"
+  
+  # Kite Connect credentials (only needed for live trading)
+  api_key: "your_kite_api_key_here"
+  access_token: "your_kite_access_token_here"
+  
+  # Paper trading settings
+  initial_capital: 100000.0
+  
+  # Backtesting settings
+  backtest_start_date: "2023-01-01"
+  backtest_end_date: "2023-12-31"
+  
+  # Live trading safety settings
+  enable_real_orders: false
+  max_daily_loss: 5000.0
+  max_position_size: 10000.0
+
+# Strategy Settings
+settings:
+  max_open_positions: 5
+  risk_per_trade: 0.02
+  default_quantity: 100
+
+# Indicators Configuration
+indicators:
+  fast_ema:
+    type: "EMA"
+    numeric_params:
+      period: 9
+    price_source: "CLOSE"
+  
+  slow_ema:
+    type: "EMA"
+    numeric_params:
+      period: 21
+    price_source: "CLOSE"
+
+# Trading Rules
+entry_rule:
+  condition:
+    operator: ">"
+    left: "fast_ema"
+    right: "slow_ema"
+
+exit_rule:
+  condition:
+    operator: "<"
+    left: "fast_ema"
+    right: "slow_ema"
+
+# Instruments to trade
+instruments:
+  - symbol: "RELIANCE"
+    exchange: "NSE"
+    quantity: 10
+  - symbol: "TCS"
+    exchange: "NSE"
+    quantity: 5
+
+---
+# Alternative configuration for live Kite trading
+name: "Live Kite Trading Strategy"
+
+broker:
+  type: "kite"
+  trading_mode: "live"
+  api_key: "your_actual_kite_api_key"
+  access_token: "your_actual_access_token"
+  enable_real_orders: true
+  max_daily_loss: 2000.0
+  max_position_size: 5000.0
+
+settings:
+  max_open_positions: 2
+  risk_per_trade: 0.01
+  default_quantity: 50
+
+# ... (rest of configuration similar to above)
+
+---
+# Alternative configuration for backtesting
+name: "Backtesting Strategy"
+
+broker:
+  type: "backtest"
+  trading_mode: "backtest"
+  backtest_start_date: "2023-01-01"
+  backtest_end_date: "2023-06-30"
+  initial_capital: 50000.0
+
+settings:
+  max_open_positions: 10
+  risk_per_trade: 0.025
+  default_quantity: 20
+
+# ... (rest of configuration similar to above)
