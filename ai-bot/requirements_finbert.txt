@@ -1,0 +1,17 @@
+# Original requirements
+pandas
+numpy
+requests
+python-dateutil
+feedparser
+
+# FinBERT requirements
+torch>=2.0.0
+transformers>=4.30.0
+tokenizers
+sentencepiece
+
+# Web UI requirements
+flask
+flask-cors
+pyyaml

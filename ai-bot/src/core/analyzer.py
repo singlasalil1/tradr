@@ -22,7 +22,7 @@ class NewsAnalyzer(IAnalyzer, IConfigurable):
     
     def __init__(
         self,
-        llm_provider: ILLMProvider,
+        llm_provider: Optional[ILLMProvider] = None,
         config: Optional[Dict[str, Any]] = None
     ):
         """
@@ -265,7 +265,7 @@ class NewsAnalyzer(IAnalyzer, IConfigurable):
         # Determine overall health
         sources_healthy = available_sources >= len(self._news_sources) * 0.5  # At least 50% available
         modules_healthy = healthy_modules >= len(self._analysis_modules) * 0.8  # At least 80% healthy
-        llm_healthy = self._llm_provider.is_available() if self._llm_provider else False
+        llm_healthy = self._llm_provider.is_available() if self._llm_provider else True  # True if no LLM needed
         
         overall_status = "healthy" if (sources_healthy and modules_healthy and llm_healthy) else "degraded"
         

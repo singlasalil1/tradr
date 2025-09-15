@@ -34,10 +34,18 @@ class BaseNewsSource(INewsSource, IConfigurable):
             'requests_per_hour': 3600,
             'requests_per_day': 86400
         }
-        
+
+        # Initialize default configuration values
+        self._timeout = 30.0
+        self._max_retries = 3
+        self._user_agent = self._get_default_user_agent()
+
         # Configure if config provided
         if self._config:
             self.configure(self._config)
+        else:
+            # Apply default configuration even if no config provided
+            self._apply_configuration()
     
     # INewsSource implementation
     def get_supported_parameters(self) -> List[str]:

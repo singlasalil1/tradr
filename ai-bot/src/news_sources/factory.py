@@ -9,9 +9,9 @@ from ..interfaces.news_source_interface import INewsSource
 from .base import BaseNewsSource
 from .mock_source import MockNewsSource
 
-# Import other sources only when needed to avoid dependency issues
-# from .yahoo_finance import YahooFinanceSource  
-# from .google_news import GoogleNewsSource
+# Import real news sources
+from .yahoo_finance import YahooFinanceSource
+from .google_news import GoogleNewsSource
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +26,10 @@ class NewsSourceFactory:
     _BUILTIN_SOURCES: Dict[str, Type[BaseNewsSource]] = {
         'mock': MockNewsSource,
         'mock_news': MockNewsSource,
+        'yahoo': YahooFinanceSource,
+        'yahoo_finance': YahooFinanceSource,
+        'google': GoogleNewsSource,
+        'google_news': GoogleNewsSource,
     }
     
     # Registry for custom sources
