@@ -1,0 +1,41 @@
+# Generated on: 2025-09-24T21:04:17.371782
+# Analysis Summary: Generated from 1 analysis modules. Dominant signal: hold. Confidence: 95.2%, Risk: 30.0%
+# Risk Level: low
+
+name: EMA Crossover Strategy
+broker:
+  type: paper
+  trading_mode: paper
+  initial_capital: 100000.0
+  enable_real_orders: false
+  max_daily_loss: 5000.0
+  max_position_size: 10000.0
+settings:
+  max_open_positions: 6
+  risk_per_trade: 0.02
+  default_quantity: 120
+indicators:
+  fast_ema:
+    type: EMA
+    numeric_params:
+      period: 9
+    price_source: CLOSE
+  slow_ema:
+    type: EMA
+    numeric_params:
+      period: 21
+    price_source: CLOSE
+entry_rule:
+  condition:
+    operator: '>'
+    left: fast_ema
+    right: slow_ema
+exit_rule:
+  condition:
+    operator: <
+    left: fast_ema
+    right: slow_ema
+instruments:
+- symbol: AAPL
+  exchange: NSE
+  quantity: 10

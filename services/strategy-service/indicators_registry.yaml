@@ -1,0 +1,304 @@
+# Indicator Registry - Single Source of Truth
+# This file defines all indicators supported by the system
+# When adding a new indicator:
+# 1. Implement in C++ (hftbot/src/indicators/)
+# 2. Add entry here with implemented_in_cpp: true
+# 3. Run validation script to ensure sync
+# 4. Rebuild and test
+
+version: "1.0.0"
+last_updated: "2025-01-07"
+
+indicators:
+  # ============================================================
+  # TREND INDICATORS
+  # ============================================================
+
+  - code: "SMA"
+    name: "Simple Moving Average"
+    description: "Calculates the arithmetic mean of prices over a specified number of periods. Smooths price data to identify trend direction."
+    category: "Trend"
+    parameters:
+      - name: "period"
+        type: "int"
+        default: 20
+        min: 1
+        max: 500
+        description: "Number of periods to calculate the average"
+        required: true
+    implemented_in_cpp: true
+    output_type: "single_value"
+    typical_usage: "crossover, support_resistance"
+
+  - code: "EMA"
+    name: "Exponential Moving Average"
+    description: "Weighted moving average that gives more weight to recent prices. More responsive to price changes than SMA."
+    category: "Trend"
+    parameters:
+      - name: "period"
+        type: "int"
+        default: 20
+        min: 1
+        max: 500
+        description: "Number of periods for EMA calculation"
+        required: true
+    implemented_in_cpp: true
+    output_type: "single_value"
+    typical_usage: "trend_following, crossover"
+
+  - code: "VWAP"
+    name: "Volume Weighted Average Price"
+    description: "Average price weighted by volume. Shows the average price at which a security has traded throughout the day."
+    category: "Trend"
+    parameters:
+      - name: "period"
+        type: "int"
+        default: 20
+        min: 1
+        max: 200
+        description: "Number of periods"
+        required: false
+    implemented_in_cpp: false
+    output_type: "single_value"
+    typical_usage: "institutional_trading, benchmarking"
+
+  # ============================================================
+  # MOMENTUM INDICATORS
+  # ============================================================
+
+  - code: "RSI"
+    name: "Relative Strength Index"
+    description: "Momentum oscillator measuring the speed and magnitude of price changes. Values range from 0-100, with 70+ indicating overbought and 30- indicating oversold."
+    category: "Momentum"
+    parameters:
+      - name: "period"
+        type: "int"
+        default: 14
+        min: 2
+        max: 100
+        description: "Number of periods for RSI calculation"
+        required: true
+    implemented_in_cpp: true
+    output_type: "single_value"
+    output_range:
+      min: 0
+      max: 100
+    typical_usage: "overbought_oversold, divergence"
+    interpretation:
+      - "RSI > 70: Overbought condition"
+      - "RSI < 30: Oversold condition"
+      - "RSI = 50: Neutral momentum"
+
+  - code: "MACD"
+    name: "Moving Average Convergence Divergence"
+    description: "Trend-following momentum indicator showing relationship between two moving averages. Consists of MACD line, signal line, and histogram."
+    category: "Momentum"
+    parameters:
+      - name: "fast_period"
+        type: "int"
+        default: 12
+        min: 2
+        max: 50
+        description: "Fast EMA period"
+        required: true
+      - name: "slow_period"
+        type: "int"
+        default: 26
+        min: 5
+        max: 100
+        description: "Slow EMA period"
+        required: true
+      - name: "signal_period"
+        type: "int"
+        default: 9
+        min: 2
+        max: 50
+        description: "Signal line EMA period"
+        required: true
+    implemented_in_cpp: false
+    output_type: "multi_value"
+    output_values:
+      - "macd_line"
+      - "signal_line"
+      - "histogram"
+    typical_usage: "trend_confirmation, divergence"
+
+  - code: "Stochastic"
+    name: "Stochastic Oscillator"
+    description: "Momentum indicator comparing closing price to price range over time. Generates %K and %D lines."
+    category: "Momentum"
+    parameters:
+      - name: "k_period"
+        type: "int"
+        default: 14
+        min: 5
+        max: 50
+        description: "%K period"
+        required: true
+      - name: "d_period"
+        type: "int"
+        default: 3
+        min: 1
+        max: 20
+        description: "%D smoothing period"
+        required: true
+    implemented_in_cpp: false
+    output_type: "multi_value"
+    output_range:
+      min: 0
+      max: 100
+
+  # ============================================================
+  # VOLATILITY INDICATORS
+  # ============================================================
+
+  - code: "BB"
+    name: "Bollinger Bands"
+    description: "Volatility bands placed above and below a moving average. Bands widen during volatile periods and contract during calm periods."
+    category: "Volatility"
+    parameters:
+      - name: "period"
+        type: "int"
+        default: 20
+        min: 5
+        max: 100
+        description: "Period for middle band (SMA)"
+        required: true
+      - name: "std_dev"
+        type: "float"
+        default: 2.0
+        min: 0.5
+        max: 5.0
+        description: "Number of standard deviations for bands"
+        required: true
+    implemented_in_cpp: false
+    output_type: "multi_value"
+    output_values:
+      - "upper_band"
+      - "middle_band"
+      - "lower_band"
+    typical_usage: "volatility, overbought_oversold"
+
+  - code: "ATR"
+    name: "Average True Range"
+    description: "Measures market volatility by decomposing the entire range of price movement. Higher values indicate higher volatility."
+    category: "Volatility"
+    parameters:
+      - name: "period"
+        type: "int"
+        default: 14
+        min: 5
+        max: 50
+        description: "Number of periods"
+        required: true
+    implemented_in_cpp: false
+    output_type: "single_value"
+    typical_usage: "stop_loss, position_sizing"
+
+  # ============================================================
+  # VOLUME INDICATORS
+  # ============================================================
+
+  - code: "OBV"
+    name: "On-Balance Volume"
+    description: "Cumulative volume indicator relating volume to price change. Used to confirm price trends."
+    category: "Volume"
+    parameters: []
+    implemented_in_cpp: false
+    output_type: "single_value"
+    typical_usage: "trend_confirmation, divergence"
+
+  - code: "VolumeMA"
+    name: "Volume Moving Average"
+    description: "Simple moving average of volume. Helps identify unusual volume activity."
+    category: "Volume"
+    parameters:
+      - name: "period"
+        type: "int"
+        default: 20
+        min: 5
+        max: 200
+        description: "Number of periods"
+        required: true
+    implemented_in_cpp: false
+    output_type: "single_value"
+
+  # ============================================================
+  # OPTIONS-SPECIFIC INDICATORS
+  # ============================================================
+
+  - code: "IV"
+    name: "Implied Volatility"
+    description: "Market's forecast of likely movement in security's price. Key metric for options pricing."
+    category: "Options"
+    parameters: []
+    implemented_in_cpp: false
+    output_type: "single_value"
+    typical_usage: "options_pricing, volatility_trading"
+
+  - code: "IVRank"
+    name: "IV Rank"
+    description: "Ranks current IV relative to its 52-week high and low. Shows if current IV is high or low historically."
+    category: "Options"
+    parameters:
+      - name: "lookback_period"
+        type: "int"
+        default: 252
+        min: 30
+        max: 500
+        description: "Number of trading days to look back"
+        required: true
+    implemented_in_cpp: false
+    output_type: "single_value"
+    output_range:
+      min: 0
+      max: 100
+    typical_usage: "options_entry, premium_selling"
+
+  - code: "IVPercentile"
+    name: "IV Percentile"
+    description: "Percentage of days in past year where IV was lower than current IV."
+    category: "Options"
+    parameters:
+      - name: "lookback_period"
+        type: "int"
+        default: 252
+        min: 30
+        max: 500
+        description: "Number of trading days"
+        required: true
+    implemented_in_cpp: false
+    output_type: "single_value"
+    output_range:
+      min: 0
+      max: 100
+
+  - code: "IVSkew"
+    name: "IV Skew"
+    description: "Difference in implied volatility between OTM puts and calls. Indicates market sentiment."
+    category: "Options"
+    parameters: []
+    implemented_in_cpp: false
+    output_type: "single_value"
+    typical_usage: "market_sentiment, risk_assessment"
+
+# ============================================================
+# METADATA
+# ============================================================
+
+categories:
+  - name: "Trend"
+    description: "Indicators that identify market direction"
+    color: "#3B82F6"
+  - name: "Momentum"
+    description: "Indicators measuring speed of price movement"
+    color: "#10B981"
+  - name: "Volatility"
+    description: "Indicators measuring price fluctuation"
+    color: "#F59E0B"
+  - name: "Volume"
+    description: "Indicators analyzing trading volume"
+    color: "#8B5CF6"
+  - name: "Options"
+    description: "Indicators specific to options trading"
+    color: "#EF4444"

@@ -1,0 +1,121 @@
+{
+  "id": "1759827984442",
+  "name": "Long Straddle Strategy",
+  "strategyType": "options",
+  "selectedSpots": [
+    "NIFTY"
+  ],
+  "selectedOptions": [
+    {
+      "key": "NIFTY-19750-CE",
+      "label": "NIFTY 19750 CE",
+      "strike": 19750,
+      "type": "CE"
+    },
+    {
+      "key": "NIFTY-19400-CE",
+      "label": "NIFTY 19400 CE",
+      "strike": 19400,
+      "type": "CE"
+    }
+  ],
+  "goZone": {
+    "enabled": true,
+    "min": "19000",
+    "max": "20000",
+    "conditionGroups": [
+      {
+        "conditions": [
+          {
+            "indicator": "IV Percentile",
+            "comparison": "<",
+            "value": "30"
+          }
+        ],
+        "logicOperator": "AND"
+      }
+    ],
+    "groupLogicOperator": "OR"
+  },
+  "basicConditionGroups": [
+    {
+      "conditions": [
+        {
+          "instrument": "",
+          "indicator": "Historical Volatility",
+          "comparison": "<",
+          "value": "20"
+        },
+        {
+          "instrument": "",
+          "indicator": "IV",
+          "comparison": "<",
+          "value": "HV"
+        }
+      ],
+      "logicOperator": "AND"
+    }
+  ],
+  "basicGroupsLogic": "AND",
+  "targetLogic": {
+    "type": "percentage",
+    "value": "100"
+  },
+  "entryCondition": {
+    "instrumentGroups": [],
+    "globalLogicOperator": "OR"
+  },
+  "exitCondition": {
+    "type": "target",
+    "value": "100",
+    "instrumentGroups": [],
+    "globalLogicOperator": "OR"
+  },
+  "indicators": [
+    {
+      "id": 1,
+      "name": "Historical Volatility",
+      "params": {
+        "period": 20
+      },
+      "expanded": false,
+      "displayName": "HV (20)"
+    },
+    {
+      "id": 2,
+      "name": "IV",
+      "params": {},
+      "expanded": false,
+      "displayName": "Implied Volatility"
+    },
+    {
+      "id": 3,
+      "name": "ATM IV",
+      "params": {},
+      "expanded": false,
+      "displayName": "ATM IV"
+    },
+    {
+      "id": 4,
+      "name": "Days to Event",
+      "params": {},
+      "expanded": false,
+      "displayName": "Days to Event"
+    },
+    {
+      "id": 5,
+      "name": "IV Percentile",
+      "params": {},
+      "expanded": false,
+      "displayName": "IV Percentile"
+    }
+  ],
+  "description": "Options strategy with 2 options",
+  "status": "draft",
+  "winRate": 0,
+  "totalReturn": 0,
+  "trades": 0,
+  "yaml": "# Generated on: 2025-10-07T09:08:47.525Z\n# Options Strategy: Long Straddle Strategy\n# Description: Options strategy with 2 options\n\nname: Long Straddle Strategy\nstrategy_type: options\n\nbroker:\n  type: paper\n  trading_mode: paper\n  initial_capital: 100000\n  enable_real_orders: false\n  max_daily_loss: 5000\n  max_position_size: 10000\n\nsettings:\n  max_open_positions: 6\n  risk_per_trade: 0.02\n  default_quantity: 1\n\nspot_instruments:\n- symbol: NIFTY\n  exchange: NSE\n\noptions_instruments:\n- symbol: undefined\n  strike: 19750\n  option_type: CE\n  premium: 0\n  exchange: NFO\n- symbol: undefined\n  strike: 19400\n  option_type: CE\n  premium: 0\n  exchange: NFO\n\nindicators:\n  indicator_1:\n    type: Historical Volatility\n    params:\n      period: 20\n  indicator_2:\n    type: IV\n  indicator_3:\n    type: ATM IV\n  indicator_4:\n    type: Days to Event\n  indicator_5:\n    type: IV Percentile\n\ngo_zone:\n  enabled: true\n  min: 19000\n  max: 20000\n  group_logic: OR\n  groups:\n  - group_id: 1\n    logic_operator: AND\n    conditions:\n    - instrument: \n      indicator: IV Percentile\n      operator: '<'\n      value: 30\n\nbasic_conditions:\n  group_logic: AND\n  groups:\n  - group_id: 1\n    logic_operator: AND\n    conditions:\n    - instrument: \n      indicator: Historical Volatility\n      operator: '<'\n      value: 20\n    - instrument: \n      indicator: IV\n      operator: '<'\n      value: HV\n\ntarget_logic:\n  type: percentage\n  value: 100\n\nentry_rule:\n  global_logic: OR\n  instrument_groups:\n  []\n\nexit_condition:\n  type: target\n  value: 100\n  global_logic: OR\n  instrument_groups:\n  []\n\n",
+  "createdAt": "2025-10-07T09:08:47.526Z",
+  "updatedAt": "2025-10-07T09:08:47.526Z"
+}

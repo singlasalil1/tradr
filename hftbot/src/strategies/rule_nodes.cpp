@@ -70,18 +70,22 @@ bool ConditionNode::evaluate(const std::map<std::string, double>& values) const 
 
 std::shared_ptr<ConditionNode> ConditionNode::fromYaml(const YAML::Node& node) {
     auto condition = std::make_shared<ConditionNode>();
-    
-    if (!node["indicator"]) {
-        throw std::runtime_error("Missing 'indicator' in condition");
+
+    // Support both formats: "indicator" and "left/right" from UI
+    if (node["indicator"]) {
+        condition->indicator_id = node["indicator"].as<std::string>();
+    } else if (node["left"]) {
+        condition->indicator_id = node["left"].as<std::string>();
+    } else {
+        throw std::runtime_error("Missing 'indicator' or 'left' in condition");
     }
-    
-    condition->indicator_id = node["indicator"].as<std::string>();
-    
-    if (!node["op"]) {
-        throw std::runtime_error("Missing 'op' in condition");
+
+    if (!node["op"] && !node["operator"]) {
+        throw std::runtime_error("Missing 'op' or 'operator' in condition");
     }
-    condition->op = node["op"].as<std::string>();
-    
+    condition->op = node["op"] ? node["op"].as<std::string>() : node["operator"].as<std::string>();
+
+    // Support both "value" and "right" fields from UI
     if (node["value"]) {
         if (node["value"].IsScalar()) {
             try {
@@ -92,8 +96,17 @@ std::shared_ptr<ConditionNode> ConditionNode::fromYaml(const YAML::Node& node) {
         }
     } else if (node["ref_indicator"]) {
         condition->value = node["ref_indicator"].as<std::string>();
+    } else if (node["right"]) {
+        // Right can be a number or indicator name
+        if (node["right"].IsScalar()) {
+            try {
+                condition->value = node["right"].as<double>();
+            } catch (const YAML::BadConversion&) {
+                condition->value = node["right"].as<std::string>();
+            }
+        }
     } else {
-        throw std::runtime_error("Condition must have either 'value' or 'ref_indicator'");
+        throw std::runtime_error("Condition must have either 'value', 'ref_indicator', or 'right'");
     }
     
     return condition;

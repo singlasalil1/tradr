@@ -1,0 +1,108 @@
+{
+  "id": "1759829675370",
+  "name": "Call Ratio Spread Strategy",
+  "strategyType": "options",
+  "selectedSpots": [
+    "NIFTY"
+  ],
+  "selectedOptions": [],
+  "goZone": {
+    "enabled": true,
+    "min": "19000",
+    "max": "19800",
+    "conditionGroups": [
+      {
+        "conditions": [
+          {
+            "indicator": "Expected Move",
+            "comparison": "<",
+            "value": "500"
+          }
+        ],
+        "logicOperator": "AND"
+      }
+    ],
+    "groupLogicOperator": "OR"
+  },
+  "basicConditionGroups": [
+    {
+      "conditions": [
+        {
+          "instrument": "",
+          "indicator": "Trend",
+          "comparison": "==",
+          "value": "Mildly Bullish"
+        },
+        {
+          "instrument": "",
+          "indicator": "IV",
+          "comparison": ">",
+          "value": "HV"
+        }
+      ],
+      "logicOperator": "AND"
+    }
+  ],
+  "basicGroupsLogic": "AND",
+  "targetLogic": {
+    "type": "points",
+    "value": "200"
+  },
+  "entryCondition": {
+    "instrumentGroups": [],
+    "globalLogicOperator": "OR"
+  },
+  "exitCondition": {
+    "type": "target",
+    "value": "80",
+    "instrumentGroups": [],
+    "globalLogicOperator": "OR"
+  },
+  "indicators": [
+    {
+      "id": 1,
+      "name": "RSI",
+      "params": {
+        "period": 14
+      },
+      "expanded": false,
+      "displayName": "RSI (14)"
+    },
+    {
+      "id": 2,
+      "name": "IV Rank",
+      "params": {},
+      "expanded": false,
+      "displayName": "IV Rank"
+    },
+    {
+      "id": 3,
+      "name": "Expected Move",
+      "params": {},
+      "expanded": false,
+      "displayName": "Expected Move"
+    },
+    {
+      "id": 4,
+      "name": "Trend",
+      "params": {},
+      "expanded": false,
+      "displayName": "Trend Indicator"
+    },
+    {
+      "id": 5,
+      "name": "IV",
+      "params": {},
+      "expanded": false,
+      "displayName": "Implied Volatility"
+    }
+  ],
+  "description": "Options strategy with 0 options",
+  "status": "draft",
+  "winRate": 0,
+  "totalReturn": 0,
+  "trades": 0,
+  "yaml": "# Generated on: 2025-10-07T09:34:35.372Z\n# Options Strategy: Call Ratio Spread Strategy\n# Description: Options strategy with 0 options\n\nname: Call Ratio Spread Strategy\nstrategy_type: options\n\nbroker:\n  type: paper\n  trading_mode: paper\n  initial_capital: 100000\n  enable_real_orders: false\n  max_daily_loss: 5000\n  max_position_size: 10000\n\nsettings:\n  max_open_positions: 6\n  risk_per_trade: 0.02\n  default_quantity: 1\n\nspot_instruments:\n- symbol: NIFTY\n  exchange: NSE\n\nindicators:\n  indicator_1:\n    type: RSI\n    params:\n      period: 14\n  indicator_2:\n    type: IV Rank\n  indicator_3:\n    type: Expected Move\n  indicator_4:\n    type: Trend\n  indicator_5:\n    type: IV\n\ngo_zone:\n  enabled: true\n  min: 19000\n  max: 19800\n  group_logic: OR\n  groups:\n  - group_id: 1\n    logic_operator: AND\n    conditions:\n    - instrument: \n      indicator: Expected Move\n      operator: '<'\n      value: 500\n\nbasic_conditions:\n  group_logic: AND\n  groups:\n  - group_id: 1\n    logic_operator: AND\n    conditions:\n    - instrument: \n      indicator: Trend\n      operator: '=='\n      value: Mildly Bullish\n    - instrument: \n      indicator: IV\n      operator: '>'\n      value: HV\n\ntarget_logic:\n  type: points\n  value: 200\n\nentry_rule:\n  global_logic: OR\n  instrument_groups:\n  []\n\nexit_condition:\n  type: target\n  value: 80\n  global_logic: OR\n  instrument_groups:\n  []\n\n",
+  "createdAt": "2025-10-07T09:34:35.372Z",
+  "updatedAt": "2025-10-07T15:04:35.385357"
+}

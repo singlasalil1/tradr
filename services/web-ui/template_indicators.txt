@@ -1,0 +1,32 @@
+Long Straddle:
+- Historical Volatility
+- IV (Implied Volatility)
+- ATM IV
+- Days to Event
+
+Iron Butterfly:
+- RSI
+- MACD
+- IV Rank
+- Days to Expiry
+- IV Percentile
+
+Bull Call Spread:
+- RSI
+- EMA 20
+- EMA 50
+- MACD
+- VWAP
+
+Long Strangle:
+- IV Percentile
+- IV
+- Historical Average
+- Days to Event
+- IV Skew
+
+Call Ratio Spread:
+- RSI
+- IV Rank
+- Expected Move
+- Trend Indicator

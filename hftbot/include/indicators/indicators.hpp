@@ -5,9 +5,14 @@
 #include <memory>
 #include <string>
 #include <map>
-#include "common/types.hpp"
+#include <cstdint>
+#include <chrono>
 
 namespace hftbot {
+
+// Type aliases for indicators
+using Price = double;
+using Timestamp = uint64_t;
 
 // Base class for all indicators
 class Indicator {

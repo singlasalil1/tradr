@@ -1,7 +1,0 @@
-/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles/hftbot.dir
-/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles/edit_cache.dir
-/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles/rebuild_cache.dir
-/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles/list_install_components.dir
-/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles/install.dir
-/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles/install/local.dir
-/Users/salilsingla/Desktop/personal/algo-bot/hftbot/build/CMakeFiles/install/strip.dir

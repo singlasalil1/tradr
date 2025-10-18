@@ -1,0 +1,55 @@
+{
+  "name": "EMA Crossover Strategy",
+  "symbol": "AAPL",
+  "exchange": "NSE",
+  "quantity": 10,
+  "broker": {
+    "type": "paper",
+    "trading_mode": "paper",
+    "initial_capital": 100000,
+    "enable_real_orders": false,
+    "max_daily_loss": 5000,
+    "max_position_size": 10000
+  },
+  "settings": {
+    "max_open_positions": 6,
+    "risk_per_trade": 0.02,
+    "default_quantity": 120
+  },
+  "indicators": {
+    "fast_ema": {
+      "type": "EMA",
+      "numeric_params": {
+        "period": 9
+      },
+      "price_source": "CLOSE"
+    },
+    "slow_ema": {
+      "type": "EMA",
+      "numeric_params": {
+        "period": 21
+      },
+      "price_source": "CLOSE"
+    }
+  },
+  "entryCondition": {
+    "operator": ">",
+    "left": "fast_ema",
+    "right": "slow_ema"
+  },
+  "exitCondition": {
+    "operator": "<",
+    "left": "fast_ema",
+    "right": "slow_ema"
+  },
+  "description": "Fast and slow EMA crossover for trend following",
+  "yaml": "# Generated on: 2025-10-07T09:35:11.046Z\n# Strategy: EMA Crossover Strategy\n\nname: EMA Crossover Strategy\n\nbroker:\n  type: paper\n  trading_mode: paper\n  initial_capital: 100000\n  enable_real_orders: false\n  max_daily_loss: 5000\n  max_position_size: 10000\n\nsettings:\n  max_open_positions: 6\n  risk_per_trade: 0.02\n  default_quantity: 120\n\nindicators:\n  fast_ema:\n    type: EMA\n    numeric_params:\n      period: 9\n    price_source: CLOSE\n  slow_ema:\n    type: EMA\n    numeric_params:\n      period: 21\n    price_source: CLOSE\n\nentry_rule:\n  condition:\n    operator: '>'\n    left: fast_ema\n    right: slow_ema\n\nexit_rule:\n  condition:\n    operator: <\n    left: fast_ema\n    right: slow_ema\n\ninstruments:\n- symbol: AAPL\n  exchange: NSE\n  quantity: 10\n",
+  "id": "1759829712656",
+  "status": "draft",
+  "winRate": 0,
+  "totalReturn": 0,
+  "trades": 0,
+  "strategyType": "equity",
+  "createdAt": "2025-10-07T09:35:12.656Z",
+  "updatedAt": "2025-10-07T15:05:12.667413"
+}

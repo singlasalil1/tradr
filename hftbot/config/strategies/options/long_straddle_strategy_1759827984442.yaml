@@ -1,0 +1,95 @@
+# Generated on: 2025-10-07T09:08:47.525Z
+# Options Strategy: Long Straddle Strategy
+# Description: Options strategy with 2 options
+
+name: Long Straddle Strategy
+strategy_type: options
+
+broker:
+  type: paper
+  trading_mode: paper
+  initial_capital: 100000
+  enable_real_orders: false
+  max_daily_loss: 5000
+  max_position_size: 10000
+
+settings:
+  max_open_positions: 6
+  risk_per_trade: 0.02
+  default_quantity: 1
+
+spot_instruments:
+- symbol: NIFTY
+  exchange: NSE
+
+options_instruments:
+- symbol: undefined
+  strike: 19750
+  option_type: CE
+  premium: 0
+  exchange: NFO
+- symbol: undefined
+  strike: 19400
+  option_type: CE
+  premium: 0
+  exchange: NFO
+
+indicators:
+  indicator_1:
+    type: Historical Volatility
+    params:
+      period: 20
+  indicator_2:
+    type: IV
+  indicator_3:
+    type: ATM IV
+  indicator_4:
+    type: Days to Event
+  indicator_5:
+    type: IV Percentile
+
+go_zone:
+  enabled: true
+  min: 19000
+  max: 20000
+  group_logic: OR
+  groups:
+  - group_id: 1
+    logic_operator: AND
+    conditions:
+    - instrument: 
+      indicator: IV Percentile
+      operator: '<'
+      value: 30
+
+basic_conditions:
+  group_logic: AND
+  groups:
+  - group_id: 1
+    logic_operator: AND
+    conditions:
+    - instrument: 
+      indicator: Historical Volatility
+      operator: '<'
+      value: 20
+    - instrument: 
+      indicator: IV
+      operator: '<'
+      value: HV
+
+target_logic:
+  type: percentage
+  value: 100
+
+entry_rule:
+  global_logic: OR
+  instrument_groups:
+  []
+
+exit_condition:
+  type: target
+  value: 100
+  global_logic: OR
+  instrument_groups:
+  []
+

@@ -1,0 +1,285 @@
+version: '3.8'
+
+services:
+  # ==================== Infrastructure ====================
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: algobot-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-algobot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-algobot123}
+      POSTGRES_DB: ${POSTGRES_DB:-algobot}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - algobot-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U algobot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: algobot-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - algobot-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # RabbitMQ Message Queue
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: algobot-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-algobot}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-algobot123}
+    ports:
+      - "5672:5672"   # AMQP
+      - "15672:15672" # Management UI
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - algobot-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ==================== Core Services ====================
+
+  # API Gateway
+  api-gateway:
+    build: ../../services/api-gateway
+    container_name: algobot-gateway
+    ports:
+      - "8000:80"
+    depends_on:
+      - auth-service
+      - market-data-service
+      - order-service
+      - risk-service
+    networks:
+      - algobot-network
+    restart: unless-stopped
+
+  # Authentication Service
+  auth-service:
+    build: ../../services/auth-service
+    container_name: algobot-auth
+    environment:
+      AUTH_SERVICE_HOST: 0.0.0.0
+      AUTH_SERVICE_PORT: 8005
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      DATABASE_PATH: /app/database/auth.db
+    ports:
+      - "8005:8005"
+    volumes:
+      - auth_data:/app/database
+    networks:
+      - algobot-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Market Data Service
+  market-data-service:
+    build: ../../services/market-data-service
+    container_name: algobot-market-data
+    environment:
+      MARKET_DATA_HOST: 0.0.0.0
+      MARKET_DATA_PORT: 8002
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    ports:
+      - "8002:8002"
+    depends_on:
+      - redis
+    networks:
+      - algobot-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Order Management Service
+  order-service:
+    build: ../../services/order-management-service
+    container_name: algobot-orders
+    environment:
+      ORDER_SERVICE_HOST: 0.0.0.0
+      ORDER_SERVICE_PORT: 8006
+      DATABASE_URL: postgresql://algobot:algobot123@postgres:5432/algobot
+      RABBITMQ_URL: amqp://algobot:algobot123@rabbitmq:5672/
+    ports:
+      - "8006:8006"
+    depends_on:
+      - postgres
+      - rabbitmq
+    networks:
+      - algobot-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8006/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Risk Management Service
+  risk-service:
+    build: ../../services/risk-management-service
+    container_name: algobot-risk
+    environment:
+      RISK_SERVICE_HOST: 0.0.0.0
+      RISK_SERVICE_PORT: 8007
+      DATABASE_URL: postgresql://algobot:algobot123@postgres:5432/algobot
+    ports:
+      - "8007:8007"
+    depends_on:
+      - postgres
+    networks:
+      - algobot-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8007/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Backtest Service
+  backtest-service:
+    build: ../../services/backtest-service
+    container_name: algobot-backtest
+    environment:
+      BACKTEST_SERVICE_HOST: 0.0.0.0
+      BACKTEST_SERVICE_PORT: 8008
+    ports:
+      - "8008:8008"
+    networks:
+      - algobot-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8008/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Notification Service
+  notification-service:
+    build: ../../services/notification-service
+    container_name: algobot-notifications
+    environment:
+      NOTIFICATION_SERVICE_HOST: 0.0.0.0
+      NOTIFICATION_SERVICE_PORT: 8009
+    ports:
+      - "8009:8009"
+    networks:
+      - algobot-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8009/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Configuration Service
+  config-service:
+    build: ../../services/config-service
+    container_name: algobot-config
+    environment:
+      CONFIG_SERVICE_HOST: 0.0.0.0
+      CONFIG_SERVICE_PORT: 8010
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    ports:
+      - "8010:8010"
+    depends_on:
+      - redis
+    networks:
+      - algobot-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8010/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # News Analysis Service
+  news-service:
+    build: ../../ai-bot
+    container_name: algobot-news
+    environment:
+      NEWS_SERVICE_HOST: 0.0.0.0
+      NEWS_SERVICE_PORT: 8001
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+    ports:
+      - "8001:8001"
+    networks:
+      - algobot-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Strategy Service
+  strategy-service:
+    build: ../../strategy-service
+    container_name: algobot-strategy
+    environment:
+      STRATEGY_SERVICE_HOST: 0.0.0.0
+      STRATEGY_SERVICE_PORT: 5002
+    ports:
+      - "5002:5002"
+    networks:
+      - algobot-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Web UI
+  web-ui:
+    build: ../../web-ui
+    container_name: algobot-web-ui
+    environment:
+      VITE_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api-gateway
+    networks:
+      - algobot-network
+    restart: unless-stopped
+
+networks:
+  algobot-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  rabbitmq_data:
+  auth_data:

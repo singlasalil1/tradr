@@ -110,11 +110,10 @@ void BaseStrategy::update_indicators(const std::string& symbol, double price, ui
     }
     
     auto& data = it->second;
-    
+
     // Update all indicators for this symbol
-    auto timepoint = std::chrono::system_clock::time_point{std::chrono::milliseconds{timestamp}};
     for (auto& [id, indicator] : data.indicators) {
-        indicator->update(price, timepoint);
+        indicator->update(price, timestamp);
     }
 }
 

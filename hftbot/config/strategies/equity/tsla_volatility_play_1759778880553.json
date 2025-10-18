@@ -1,0 +1,54 @@
+{
+  "name": "TSLA Volatility Play",
+  "description": "Capture short-term volatility",
+  "type": "ema_crossover",
+  "symbol": "TSLA",
+  "exchange": "NSE",
+  "quantity": 10,
+  "broker": {
+    "type": "paper",
+    "trading_mode": "paper",
+    "initial_capital": 100000,
+    "enable_real_orders": false,
+    "max_daily_loss": 5000,
+    "max_position_size": 10000
+  },
+  "settings": {
+    "max_open_positions": 6,
+    "risk_per_trade": 0.02,
+    "default_quantity": 120
+  },
+  "indicators": {
+    "fast_ema": {
+      "type": "EMA",
+      "numeric_params": {
+        "period": 9
+      },
+      "price_source": "CLOSE"
+    },
+    "slow_ema": {
+      "type": "EMA",
+      "numeric_params": {
+        "period": 21
+      },
+      "price_source": "CLOSE"
+    }
+  },
+  "entryCondition": {
+    "operator": ">",
+    "left": "fast_ema",
+    "right": "slow_ema"
+  },
+  "exitCondition": {
+    "operator": "<",
+    "left": "fast_ema",
+    "right": "slow_ema"
+  },
+  "status": "draft",
+  "winRate": 0,
+  "totalReturn": 0,
+  "trades": 0,
+  "id": "1759778880553",
+  "createdAt": "2025-10-06T19:28:00.553Z",
+  "updatedAt": "2025-10-06T19:28:00.553Z"
+}

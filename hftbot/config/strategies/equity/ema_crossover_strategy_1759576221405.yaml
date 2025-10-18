@@ -1,0 +1,46 @@
+# Generated on: 2025-10-04T11:10:17.845Z
+# Strategy: EMA Crossover Strategy
+
+name: EMA Crossover Strategy
+
+broker:
+  type: paper
+  trading_mode: paper
+  initial_capital: 100000
+  enable_real_orders: false
+  max_daily_loss: 5000
+  max_position_size: 10000
+
+settings:
+  max_open_positions: 6
+  risk_per_trade: 0.02
+  default_quantity: 120
+
+indicators:
+  fast_ema:
+    type: EMA
+    numeric_params:
+      period: 9
+    price_source: CLOSE
+  slow_ema:
+    type: EMA
+    numeric_params:
+      period: 21
+    price_source: CLOSE
+
+entry_rule:
+  condition:
+    operator: '>'
+    left: fast_ema
+    right: slow_ema
+
+exit_rule:
+  condition:
+    operator: <
+    left: fast_ema
+    right: slow_ema
+
+instruments:
+- symbol: ARISTA
+  exchange: NSE
+  quantity: 10

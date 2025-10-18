@@ -74,6 +74,45 @@ set_target_properties(hftbot PROPERTIES
 # Install target
 install(TARGETS hftbot DESTINATION bin)
 
+# HTTP Server Build
+add_executable(hftbot_server
+    src/http_server.cpp
+    src/broker/broker_interface.cpp
+    src/broker/broker_config.cpp
+    src/strategies/base_strategy.cpp
+    src/strategies/strategy_config.cpp
+    src/strategies/rule_nodes.cpp
+    src/strategies/ema_crossover_strategy.cpp
+    src/indicators/indicators.cpp
+    src/data/mock_data_provider.cpp
+    src/data/alphavantage_provider.cpp
+    src/data/historical_data_provider_factory.cpp
+)
+
+target_link_libraries(hftbot_server
+    PRIVATE
+    Boost::headers
+    spdlog::spdlog
+    Threads::Threads
+    yaml-cpp::yaml-cpp
+    nlohmann_json::nlohmann_json
+    curl
+)
+
+target_include_directories(hftbot_server
+    PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_compile_features(hftbot_server PRIVATE cxx_std_20)
+set_target_properties(hftbot_server PROPERTIES
+    CXX_STANDARD 20
+    CXX_STANDARD_REQUIRED ON
+    CXX_EXTENSIONS OFF
+)
+
+install(TARGETS hftbot_server DESTINATION bin)
+
 # Testing
 # enable_testing()
 # add_subdirectory(tests)

@@ -37,55 +37,43 @@ IndicatorConfig IndicatorConfig::fromYaml(const std::string& id, const YAML::Nod
     // Parse all parameters
     for (const auto& param : node) {
         const std::string& key = param.first.as<std::string>();
-        
+
         // Skip already processed fields
-        if (key == "type" || key == "price") {
+        if (key == "type" || key == "price" || key == "price_source") {
             continue;
         }
-        
-        // Handle numeric parameters
-        if (param.second.IsScalar()) {
+
+        // Handle numeric_params map
+        if (key == "numeric_params" && param.second.IsMap()) {
+            for (const auto& nparam : param.second) {
+                const std::string& nkey = nparam.first.as<std::string>();
+                config.numeric_params[nkey] = nparam.second.as<double>();
+            }
+        }
+        // Handle string_params map
+        else if (key == "string_params" && param.second.IsMap()) {
+            for (const auto& sparam : param.second) {
+                const std::string& skey = sparam.first.as<std::string>();
+                config.string_params[skey] = sparam.second.as<std::string>();
+            }
+        }
+        // Handle scalar parameters (backward compatibility)
+        else if (param.second.IsScalar()) {
             try {
                 config.numeric_params[key] = param.second.as<double>();
             } catch (const YAML::BadConversion&) {
                 config.string_params[key] = param.second.as<std::string>();
             }
         }
-        // Handle map parameters (for indicators with complex configs)
-        else if (param.second.IsMap()) {
-            // Convert to string representation for now
-            std::ostringstream oss;
-            oss << param.second;
-            config.string_params[key] = oss.str();
-        }
     }
     
     return config;
 }
 
-// RuleCondition implementation
-RuleCondition RuleCondition::fromYaml(const YAML::Node& node) {
-    RuleCondition condition;
-    
-    // Handle simple condition (indicator op value)
-    if (node.IsMap() && node["indicator"]) {
-        condition.indicator_id = node["indicator"].as<std::string>();
-        condition.op = node["op"].as<std::string>();
-        
-        if (node["value"]) {
-            condition.value = node["value"].as<double>();
-        } else if (node["ref_indicator"]) {
-            condition.ref_indicator = node["ref_indicator"].as<std::string>();
-        }
-    }
-    
-    return condition;
-}
-
 // TradingRule implementation
 TradingRule TradingRule::fromYaml(const YAML::Node& node) {
     TradingRule rule;
-    
+
     if (node.IsSequence()) {
         // For backward compatibility, treat sequence as AND of conditions
         auto andNode = LogicalNode::create(LogicalNode::Op::AND);
@@ -96,44 +84,8 @@ TradingRule TradingRule::fromYaml(const YAML::Node& node) {
     } else if (node.IsMap()) {
         rule.root = RuleNode::fromYaml(node);
     }
-    
-    return rule;
-}
 
-bool TradingRule::evaluate(const std::map<std::string, double>& indicator_values) const {
-    bool result = true;
-    
-    for (const auto& condition : conditions) {
-        auto it = indicator_values.find(condition.indicator_id);
-        if (it == indicator_values.end()) {
-            throw std::runtime_error("Indicator not found: " + condition.indicator_id);
-        }
-        
-        double value = it->second;
-        double compare_value = condition.value;
-        
-        if (!condition.ref_indicator.empty()) {
-            auto ref_it = indicator_values.find(condition.ref_indicator);
-            if (ref_it == indicator_values.end()) {
-                throw std::runtime_error("Reference indicator not found: " + condition.ref_indicator);
-            }
-            compare_value = ref_it->second;
-        }
-        
-        bool condition_met = false;
-        if (condition.op == ">") condition_met = (value > compare_value);
-        else if (condition.op == "<") condition_met = (value < compare_value);
-        else if (condition.op == "==") condition_met = (value == compare_value);
-        else if (condition.op == ">=") condition_met = (value >= compare_value);
-        else if (condition.op == "<=") condition_met = (value <= compare_value);
-        
-        if (!condition_met) {
-            result = false;
-            break;
-        }
-    }
-    
-    return result;
+    return rule;
 }
 
 // InstrumentConfig implementation
